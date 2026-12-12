@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>DockGrid</string>
+<key>CFBundleDisplayName</key><string>AppDeck</string>
+<key>CFBundleIdentifier</key><string>app.dockgrid.launcher</string>
+<key>CFBundleExecutable</key><string>DockGrid</string>
+<key>CFBundleIconFile</key><string>DockGrid</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.2.6</string>
+<key>CFBundleVersion</key><string>17</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>UTExportedTypeDeclarations</key>
+<array>
+    <dict>
+        <key>UTTypeIdentifier</key><string>app.dockgrid.launcher.app-tile</string>
+        <key>UTTypeDescription</key><string>DockGrid application tile</string>
+        <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+    </dict>
+</array>
+</dict></plist>
