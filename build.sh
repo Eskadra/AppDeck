@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-version=0.2.6
+version=0.2.7
 out="$PWD/build"
 app="$out/stage-$version/AppDeck.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$out/icon/DockGrid.iconset"

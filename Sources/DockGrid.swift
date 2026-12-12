@@ -203,6 +203,11 @@ final class GridModel: ObservableObject {
         focusRequest += 1
     }
 
+    func closeHeader(folderMode: Bool) {
+        if folderMode { goBack() }
+        else { hide?() }
+    }
+
     func resetFolderView() {
         currentFolderID = nil
         perPage = rootPageSize
@@ -651,7 +656,9 @@ struct GridScreen: View {
                         .buttonStyle(.plain).font(.callout)
                 }
                 Spacer()
-                tool("xmark", label: "Закрыть панель") { model.hide?() }
+                tool("xmark", label: folderMode ? "Закрыть папку" : "Закрыть панель") {
+                    model.closeHeader(folderMode: folderMode)
+                }
             }
         }.foregroundStyle(.white)
     }
@@ -1204,6 +1211,21 @@ struct DockGridApp {
             }
             guard succeeded == true else { fputs("Drag transfer and reorder test failed\n", stderr); exit(1) }
             print("Native CoreTransferable round trip and root/folder reorder OK")
+            dragModel.goBack()
+            dragModel.configure(rootCapacity: 2, folderCapacity: 2)
+            dragModel.setPage(1)
+            var hideCount = 0
+            dragModel.hide = { hideCount += 1 }
+            dragModel.activate(.folder(dragFolders.folder(dragFolderID)!))
+            dragModel.closeHeader(folderMode: true)
+            guard dragModel.currentFolderID == nil, dragModel.page == 1, hideCount == 0 else {
+                fputs("Folder close must restore its parent page without hiding the launcher\n", stderr); exit(1)
+            }
+            dragModel.closeHeader(folderMode: false)
+            guard hideCount == 1 else {
+                fputs("Root close must still hide the launcher\n", stderr); exit(1)
+            }
+            print("Folder close restores parent page; root close still hides window")
             print("Catalog + SwiftUI layout + unique page coverage + folder navigation and drag-out OK; installed apps: \(entries.count)")
             return
         }
