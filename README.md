@@ -21,7 +21,9 @@
 
 ---
 
-<img src="assets/AppDeck-demo.gif" alt="AppDeck — демонстрация приложения" width="100%">
+<p align="center">
+  <img src="./AppDeck-demo.gif" alt="AppDeck Demo" width="100%">
+</p>
 
 </div>
 
